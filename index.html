@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
+  <title>Frontend Mentor | Todo app</title>
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+   <main>
+     <div class="container">
+     <div class="todo-header">
+  <h1>TODO</h1>
+  <button id="theme-toggle" aria-label="Toggle dark mode">
+    <img src="images/icon-moon.svg" alt="Moon icon">
+  </button>
+</div>
+       <input type="text" id="text" placeholder="Create a new todo...">
+       <div class="items">
+       <ul id="ul">
+         
+       </ul>
+       <div class="total">
+         <p id="itemsLeft">There is no task</p>
+         <div class="linkas">
+           <a href="#" id="all">All</a>
+           <a href="#" id="active">Active</a>
+           <a href="#" id="completed">Completed</a>
+         </div>
+         <a href="#" class="completed">Clear Completed</a>
+       </div>
+     </div>
+
+     </div>
+   </main>
+
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Your Name Here</a>.
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

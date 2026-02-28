@@ -1,0 +1,263 @@
+:root{
+	/*### Primary*/
+
+--Blue-500: hsl(220, 98%, 61%);
+--Check-Background: linear-gradient hsl(192, 100%, 67%) to hsl(280, 87%, 65%);
+
+
+
+/*### Light Theme*/
+--Gray-50: hsl(0, 0%, 98%);
+--Purple-300: hsl(234, 39%, 85%);
+--Gray-300: hsl(233, 11%, 84%);
+--Gray-600: hsl(236, 9%, 61%);
+--Navy-850: hsl(235, 19%, 35%);
+
+/*### Dark Theme*/
+
+--Navy-950: hsl(235, 21%, 11%);
+--Navy-900: hsl(235, 24%, 19%);
+--Purple-300: hsl(234, 39%, 85%);
+--Purple-100-hover: hsl(236, 33%, 92%);
+--Purple-600: hsl(235, 16%, 43%);
+--Purple-700: hsl(233, 14%, 35%);
+--Purple-800: hsl(237, 14%, 26%);
+--Gray-600: hsl(236, 9%, 61%);
+}
+*{
+	box-sizing: border-box;
+}
+body{
+	font-family: josefin sans;
+	margin: 0;
+	padding: 0;
+	background: var(--Gray-50);
+}
+main{
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	 background: url('images/bg-desktop-light.jpg');
+	/*justify-content: center;*/
+	background-position: top center;
+	background-repeat: no-repeat;
+	background-size: 100% 300px;
+	
+   
+}
+.container{
+    max-width: 540px;
+    width: 100%;
+    margin: 70px auto;
+}
+.todo-header h1{
+    font-size: clamp(1.9rem, 5vw, 3rem);
+    font-weight: 500;
+    color: white;
+    letter-spacing: 16px;
+}
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px; 
+}
+
+#theme-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+#theme-toggle:hover {
+  transform: scale(1.1); 
+}
+.container input[type=text]{
+     padding: 16px 50px;
+     width: 500px;
+     font-family: josefin sans;
+     font-size: 0.9rem;
+     font-weight: 500;
+     border-radius: 8px;
+     border: none;
+}
+ul{
+	padding: 0;
+	width: 100%;
+
+}
+ul li {
+	display: flex;
+	gap: 2rem;
+	border-bottom: 1px solid var(--Gray-300);
+	list-style: none;
+	width: 100%;
+	margin-bottom: 20px;
+	justify-content: space-between;
+}
+.items{
+	background: white;
+	margin-right: 0;
+	padding: 16px ;
+	border-radius: 8px;
+	margin-top: 50px;
+	position: relative;
+	flex-grow: 1;
+	word-break: break-all;
+	line-height: 1.4;
+	min-width: 0;
+
+}
+.delete{
+	border: none;
+	background: transparent;
+	font-size: 2.5rem;
+	font-weight: lighter;
+	color: var(--Gray-600);
+    text-align: right;
+    flex-shrink: 0;
+
+
+}
+ul li input[type=checkbox]{
+	border-radius: 50%;
+}
+.todo-item input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+
+  
+}
+
+.todo-item{
+	 margin-right: 150px;
+	 display: flex;
+	 align-items: center;
+	 justify-content: center;
+}
+.checkmark {
+  height: 24px;
+  width: 24px;
+  border: 1px solid var(--Gray-300);
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  margin-right: 20px;
+  margin-bottom: 8px;
+}
+.todo-item input:checked + .checkmark {
+  background: linear-gradient(hsl(192, 100%, 67%), hsl(280, 87%, 65%));
+  border: none;
+}
+.checkmark::after {
+  content: "";
+  position: absolute;
+  display: none; 
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.todo-item input:checked + .checkmark::after {
+  display: block;
+}
+.linkas{
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.total{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+
+}
+.total a, p{
+	color: var(--Gray-600);
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+.under{
+	color: var(--Gray-300);
+	text-decoration: line-through;
+}
+.hidden{
+	display: none;
+}
+
+body.dark-theme {
+    background-color: var(--Navy-950);
+}
+
+body.dark-theme main {
+    background-image: url('images/bg-desktop-dark.jpg');
+}
+
+
+body.dark-theme #text,
+body.dark-theme .items {
+    background-color: var(--Navy-900);
+    color: white;
+}
+
+body.dark-theme ul li {
+    border-bottom: 1px solid var(--Purple-800);
+}
+
+body.dark-theme .work {
+    color: var(--Purple-300);
+}
+.container input[type=text], 
+.items {
+    box-shadow: 0 35px 50px -15px rgba(194, 195, 214, 0.5);
+}
+body.dark-theme .container input[type=text], 
+body.dark-theme .items {
+    box-shadow: 0 35px 50px -15px rgba(0, 0, 0, 0.5);
+}
+.container input[type=text]:focus {
+    outline: none; 
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.1), 
+                0 0 0 2px var(--Blue-500);
+}
+@media (max-width: 600px) {
+    main {
+        background-image: url('images/bg-mobile-light.jpg');
+        background-size: 100% 200px; 
+    }
+
+  .total p{
+  	font-size: 0.7rem;
+  }
+  .total a{
+  	font-size: 0.7rem;
+  }
+    .container {
+        width: 90%;
+        margin: 40px auto;
+    }
+    
+    .container input[type=text] {
+        width: 100%; 
+    }
+    .work{
+    	font-size: 0.9rem;
+    }
+}
+
+
+@media (max-width: 600px) {
+    body.dark-theme main {
+        background-image: url('images/bg-mobile-dark.jpg');
+    }
+}
